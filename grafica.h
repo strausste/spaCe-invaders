@@ -1,0 +1,59 @@
+#ifndef _GRAFICA_H
+#define _GRAFICA_H
+    #include <curses.h> 		//libreria per la gestione dello schermo: (compilare con -lncurses)
+    #include <stdlib.h> 		//libreria standard del C: generazione numeri pseudo-casuali
+    #include <unistd.h>  		//libreria system call UNIX
+    #include <sys/wait.h>
+    #include <sys/types.h>
+    #include <signal.h>
+    #include <string.h>         //libreria per gestire le stringhe
+
+    //id colori usati
+    #define VERDE_NERO 1
+    #define GIALLO_NERO 2
+    #define CIANO_NERO 3
+    #define MAGENTA_NERO 4
+    #define BLU_NERO 5
+    #define ROSSO_NERO 6
+    #define BIANCO_NERO 7
+    
+    //gestione schermo
+    #define MAXX 80 			//numero di colonne dello schermo 
+    #define MAXY 24 			//numero di righe dello schermo 
+
+    #define SPAZIO 32			//barra spaziatrice
+    
+    #define RITARDO_CREDITI 200000
+    #define X_GERRY 81
+
+    #define LOGO_0  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    #define LOGO_1  "MMMMMMMMMMMMM        MM        MMMMMM  MMMMMM000000MMMMM     MMMMMMMMMMMMMMMMMMM"
+    #define LOGO_2  "MMMMMMMMMMMMM  MMMMMMMM  MMMM  MMMMM MM MMMMM00MMMMMMMMM  MMMMMMMMMMMMMMMMMMMMMM" 
+    #define LOGO_3  "MMMMMMMMMMMMM        MM        MMMM      MMMM00MMMMMMMMM     MMMMMMMMMMMMMMMMMMM"
+    #define LOGO_4  "MMMMMMMMMMMMMMMMMMM  MM  MMMMMMMMM  MMMM  MMM00MMMMMMMMM  MMMMMMMMMMMMMMMMMMMMMM"
+    #define LOGO_5  "MMMMMMMMMMMMM        MM  MMMMMMMM  MMMMMM  MM000000MMMMM     MMMMMMMMMMMMMMMMMMM"
+    #define LOGO_6  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    #define LOGO_7  "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    #define LOGO_8  "MMMMMMMMMMMMMMMM MMMM MMMMMMMMMMMMMMM     MMMMMMMMMMMMMMM       MMMMMMMMMMMMMMMM"
+    #define LOGO_9  "MMMMMMMMMMMMMMM  MMMM  MMMMMMMMMMM           MMMMMMMMMMM         MMMMMMMMMMMMMMM"
+    #define LOGO_10 "MMMMMMMMMMMMM  MM    MM  MMMMMMMM             MMMMMMMM   MM   MM   MMMMMMMMMMMMM"
+    #define LOGO_11 "MMMMMMMMMMM   MM      MM  MMMMMMM   MMM MMM   MMMMMMM               MMMMMMMMMMMM"
+    #define LOGO_12 "MMMMMMMMMMM MM         MM MMMMMMMMM   MMM   MMMMMMMMMMMMM  MMM  MMMMMMMMMMMMMMMM"
+    #define LOGO_13 "MMMMMMMMMMM MM MMMMMMM MM MMMMMMMMMM MMMMM MMMMMMMMMMMMM MM   MM MMMMMMMMMMMMMMM"
+    #define LOGO_14 "MMMMMMMMMMM MM MMMMMMM MM MMMMMMMMMM MMMMM MMMMMMMMMMMMM MM   MM MMMMMMMMMMMMMMM"
+    #define LOGO_15 "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    #define LOGO_16 "MMMMMMMMMMMMMMMMMMMMMM    Premi SPAZIO per iniziare    MMMMMMMMMMMMMMMMMMMMMMMMM"
+    #define LOGO_17 "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    #define LOGO_18 "MMMMMM  MM  MMMM  M  MMM  MMMM  MMMMM      MMM      MM      MMMM      MMMMMMMMMM"
+    #define LOGO_19 "MMMMMM  MM   MMM  M  MMM  MMM    MMMM  MMM  MM  MMMMMM  MMM  MMM  MMMMMMMMMMMMMM"
+    #define LOGO_20 "MMMMMM  MM  M  M  M   M   MM  MM  MMM  MMM  MM      MM       MMM      MMMMMMMMMM"
+    #define LOGO_21 "MMMMMM  MM  MMM   MM     MM        MM  MMM  MM  MMMMMM  MMM MMMMMMMM  MMMMMMMMMM"
+    #define LOGO_22 "MMMMMM  MM  MMMM  MMM   MMM MMMMMM MM      MMM      MM  MMM  MMM      MMMMMMMMMM"
+    #define LOGO_23 "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+
+    void stampaLogo();
+    void stampaCrediti();
+    void gerryScotti(); //easter egg
+    void inizializzaColori();
+    void cancellaAstronave();
+#endif
